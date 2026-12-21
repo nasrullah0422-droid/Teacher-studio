@@ -1,23 +1,37 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teacher Video & Audio Studio - Free</title>
+<title>Teacher Studio - FREE + AI Teacher</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
-header{padding:14px;background:#7c3aed;display:flex;justify-content:space-between}
+header{padding:14px;background:#7c3aed;display:flex;justify-content:space-between;align-items:center}
 .wrap{max-width:1000px;margin:auto;padding:14px}.card{background:#1e293b;border-radius:14px;padding:14px;margin-bottom:14px}
-video{width:100%;border-radius:12px;background:#000}input,select,button{width:100%;padding:11px;border-radius:10px;border:0;margin:6px 0}
-input,select{background:#0f172a;color:#fff;border:1px solid #334155}button{background:#7c3aed;color:#fff;font-weight:700}
-button.green{background:#22c55e;color:#000}.row{display:flex;gap:10px}.row>*{flex:1}
+video{width:100%;border-radius:12px;background:#000}input,select,button,textarea{width:100%;padding:11px;border-radius:10px;border:0;margin:6px 0;font-size:15px}
+input,select,textarea{background:#0f172a;color:#fff;border:1px solid #334155}button{background:#7c3aed;color:#fff;font-weight:700;cursor:pointer}
+button.green{background:#22c55e;color:#000}button.orange{background:#f59e0b;color:#000}.row{display:flex;gap:10px}.row>*{flex:1}
+.chip{display:inline-block;background:#334155;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px}
+.ai-box{background:#0f172a;border:1px solid #7c3aed;border-radius:12px;padding:12px;min-height:120px;white-space:pre-wrap;line-height:1.7}
 </style></head>
 <body>
-<header><b>🎬 Teacher Studio - FREE</b><span>100% FREE • NO WATERMARK</span></header>
+<header><b>🎬 Teacher Studio - FREE</b><span>🤖 AI Teacher • NO WATERMARK</span></header>
 <div class="wrap">
+<div class="card"><h3>🤖 AI Teacher - 100% FREE</h3>
+<span class="chip">📚 Sabak</span><span class="chip">🔢 Math</span><span class="chip">📝 Quiz</span><span class="chip">🗣️ Bol Kar Sunayen</span>
+<select id="aiMode"><option value="lesson">📚 Sabak ka Khulasa</option><option value="math">🔢 Math Hal Karen</option><option value="quiz">📝 Quiz Banayen</option><option value="english">🔤 English-Urdu Tarjuma</option><option value="homework">✍️ Homework Madad</option></select>
+<textarea id="aiQ" rows="2" placeholder="Yahan likhen... Jaise: Photosynthesis kya hai? / 25 x 14 = ?"></textarea>
+<div class="row"><button class="green" onclick="askAI()">🤖 AI Teacher Se Poochhen</button><button class="orange" onclick="speakAI()">🔊 Bol Kar Sunayen</button></div>
+<div class="ai-box" id="aiAns">Assalam-o-Alaikum! Main aapka AI Teacher hoon. 👨‍🏫
+Koi bhi sawal poochhen, main aasan Urdu mein samjhaunga.</div>
+<div class="row"><button onclick="copyAI()">📋 Copy Karen</button><button onclick="downloadAI()">📥 Notes Download</button></div>
+<details style="margin-top:10px"><summary>⚙️ Advanced: Gemini API Key (Optional)</summary>
+<input id="geminiKey" placeholder="Google AI Studio se Free API Key yahan paste karen">
+<p style="font-size:12px;color:#94a3b8">Key: aistudio.google.com > Get API Key</p></details>
+</div>
 <div class="card"><h3>1. Video Upload</h3><input type="file" id="videoInput" accept="video/*"><video id="video" controls></video>
 <select onchange="document.getElementById('video').playbackRate=this.value"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
 <select onchange="document.getElementById('video').style.filter=this.value"><option value="none">Normal</option><option value="grayscale(1)">Black & White</option><option value="sepia(0.8)">Sepia</option><option value="contrast(1.3) saturate(1.4)">Bright</option></select></div>
 <div class="card"><h3>2. Text / Title</h3><input id="overlayText" placeholder="Jaise: Class 5 - Science Lesson"><button onclick="document.getElementById('overlay').innerText=document.getElementById('overlayText').value">Text Lagayen</button><div id="overlay" style="font-size:28px;font-weight:800;text-align:center"></div></div>
 <div class="card"><h3>3. Voice Record</h3><button id="recBtn" onclick="toggleRec()">🎙️ Recording Start</button><audio id="audioPlayer" controls style="width:100%"></audio><input type="file" id="bgMusic" accept="audio/*"><audio id="bgPlayer" controls style="width:100%"></audio></div>
-<div class="card"><h3>4. Trim</h3><input type="number" id="start" value="0" placeholder="Start Second"><input type="number" id="end" value="10" placeholder="End Second"><button class="green" onclick="trimVideo()">Trim Preview</button></div>
+<div class="card"><h3>4. Trim</h3><input type="number" id="start" value="0"><input type="number" id="end" value="10"><button class="green" onclick="trimVideo()">Trim Preview</button></div>
 </div>
 <script>
 let v=document.getElementById('video');
@@ -26,4 +40,19 @@ document.getElementById('bgMusic').onchange=e=>{document.getElementById('bgPlaye
 function trimVideo(){v.currentTime=document.getElementById('start').value;v.play();setTimeout(()=>v.pause(),(document.getElementById('end').value-document.getElementById('start').value)*1000)}
 let rec,chunks=[],recording=false,stream;
 async function toggleRec(){let btn=document.getElementById('recBtn');if(!recording){stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{document.getElementById('audioPlayer').src=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}))};rec.start();recording=true;btn.innerText='⏹️ Stop';}else{rec.stop();stream.getTracks().forEach(t=>t.stop());recording=false;btn.innerText='🎙️ Recording Start';}}
+const lessons={'photosynthesis':'Photosynthesis 🌿\nPoda suraj ki roshni, pani aur hawa se khana banata hai. Is se Oxygen nikalti hai.','water':'Pani 💧\nPani ki 3 halaten: Baraf, Pani, Bhaap. Formula H2O hai.','pakistan':'Pakistan 🇵🇰\n14 Aug 1947 ko bana. Dar-ul-Hukumat: Islamabad. Qaumi Zaban: Urdu.','noun':'Noun 📖\nKisi shakhs, jagah ya cheez ka naam. Misaal: Ali, Lahore, Kitab.','verb':'Verb ⚡\nKaam ko batata hai. Misaal: Khelna, Parhna, Likhna.'};
+async function askAI(){
+let q=document.getElementById('aiQ').value.trim();let mode=document.getElementById('aiMode').value;let box=document.getElementById('aiAns');let key=document.getElementById('geminiKey').value.trim();
+if(!q){box.innerText='Pehle sawal likhen! 🙂';return;} box.innerText='AI Teacher soch raha hai... ⏳';
+if(key){try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Tum ek Pakistani school teacher ho. Bachon ko aasan Urdu me samjhao. Sawal: '+q}]}]})});let d=await r.json();let ans=d.candidates?.[0]?.content?.parts?.[0]?.text;if(ans){box.innerText='🤖 AI Teacher (Gemini):\n\n'+ans;speakAI();return;}}catch(e){}}
+let low=q.toLowerCase();let ans='';
+if(mode==='quiz'){ans='📝 Quiz - '+q+'\n\n1. '+q+' kya hai? (2 marks)\n2. Iski 2 misalen likhen. (2 marks)\n3. Iski ahmiyat kya hai? (3 marks)\n4. Ek jumla banayen. (3 marks)';}
+else if(low.includes('x')||low.includes('*')||low.includes('+')||low.includes('/')||low.includes('=')||mode==='math'){try{let expr=q.replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,'');let val=eval(expr);ans='🔢 Math Hal:\n\n'+q+' = '+val+'\n\nTareeqa: Pehle Zarab/Taqseem, phir Jama/Tafreeq.';}catch(e){ans='🔢 Math:\n\n'+q+'\n\nPoora sawal likhen jaise 25 x 14 = ? to main hal kar dunga.';}}
+else if(mode==='english'){ans='🔤 Tarjuma:\n\nUrdu: '+q+'\nTip: Roz 5 naye English lafz yaad karen.';}
+else{let found='';for(let k in lessons){if(low.includes(k))found=lessons[k];} if(found)ans=found; else ans='📚 Sabak: '+q+'\n\n1. Taaruf: '+q+' hamari zindagi ka ahem hissa hai.\n2. Asal Baat: Ise chhote hisson me samjhen.\n3. Misaal: Roz marra se ek misaal joren.\n4. Khud se 3 sawal banayen.\n\n💡 Jo samjha de, wo kabhi nahi bhoolta!';}
+box.innerText='🤖 AI Teacher (Free Mode):\n\n'+ans;speakAI();
+}
+function speakAI(){let t=document.getElementById('aiAns').innerText;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ur-PK';u.rate=0.9;speechSynthesis.speak(u);}
+function copyAI(){navigator.clipboard.writeText(document.getElementById('aiAns').innerText);alert('Copy ho gaya!')}
+function downloadAI(){let b=new Blob([document.getElementById('aiAns').innerText],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='AI-Teacher-Notes.txt';a.click()}
 </script></body></html>
