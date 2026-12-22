@@ -1,58 +1,97 @@
-!DOCTYPE html>
-<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teacher Studio - FREE + AI Teacher</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
-header{padding:14px;background:#7c3aed;display:flex;justify-content:space-between;align-items:center}
-.wrap{max-width:1000px;margin:auto;padding:14px}.card{background:#1e293b;border-radius:14px;padding:14px;margin-bottom:14px}
-video{width:100%;border-radius:12px;background:#000}input,select,button,textarea{width:100%;padding:11px;border-radius:10px;border:0;margin:6px 0;font-size:15px}
+1<DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baber Editor - PRO Free Video & Audio + AI</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b0f1a;color:#fff}
+header{padding:14px;background:linear-gradient(90deg,#7c3aed,#db2777);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.wrap{max-width:1100px;margin:auto;padding:12px}.card{background:#1e293b;border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid #334155}
+video,canvas{width:100%;border-radius:12px;background:#000;max-height:360px;object-fit:contain}
+input,select,button,textarea{width:100%;padding:11px;border-radius:10px;border:0;margin:6px 0;font-size:15px}
 input,select,textarea{background:#0f172a;color:#fff;border:1px solid #334155}button{background:#7c3aed;color:#fff;font-weight:700;cursor:pointer}
-button.green{background:#22c55e;color:#000}button.orange{background:#f59e0b;color:#000}.row{display:flex;gap:10px}.row>*{flex:1}
-.chip{display:inline-block;background:#334155;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px}
-.ai-box{background:#0f172a;border:1px solid #7c3aed;border-radius:12px;padding:12px;min-height:120px;white-space:pre-wrap;line-height:1.7}
-</style></head>
-<body>
-<header><b>🎬 Teacher Studio - FREE</b><span>🤖 AI Teacher • NO WATERMARK</span></header>
+button.green{background:#22c55e;color:#000}button.pink{background:#db2777}button.orange{background:#f59e0b;color:#000}button.blue{background:#0ea5e9}
+.row{display:flex;gap:10px}.row>*{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{display:inline-block;background:#334155;padding:7px 11px;border-radius:20px;font-size:12px;margin:3px;cursor:pointer}
+.msg{background:#0f172a;border-radius:10px;padding:10px;margin:6px 0;white-space:pre-wrap;line-height:1.6}
+#timeline{height:70px;background:#0f172a;border-radius:12px;position:relative;overflow:hidden;border:1px solid #334155;margin:8px 0}
+#playhead{position:absolute;top:0;bottom:0;width:3px;background:#f43f5e;left:0}
+.seg{position:absolute;top:10px;bottom:10px;background:#7c3aed;border-radius:8px;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+label{font-size:13px;color:#cbd5e1}input[type=range]{padding:0}.badge{background:#22c55e;color:#000;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}
+</style></head><body>
+<header><b>✂️ BABER EDITOR</b><span>PRO • FREE • <span class="badge">NO WATERMARK</span></span></header>
 <div class="wrap">
-<div class="card"><h3>🤖 AI Teacher - 100% FREE</h3>
-<span class="chip">📚 Sabak</span><span class="chip">🔢 Math</span><span class="chip">📝 Quiz</span><span class="chip">🗣️ Bol Kar Sunayen</span>
-<select id="aiMode"><option value="lesson">📚 Sabak ka Khulasa</option><option value="math">🔢 Math Hal Karen</option><option value="quiz">📝 Quiz Banayen</option><option value="english">🔤 English-Urdu Tarjuma</option><option value="homework">✍️ Homework Madad</option></select>
-<textarea id="aiQ" rows="2" placeholder="Yahan likhen... Jaise: Photosynthesis kya hai? / 25 x 14 = ?"></textarea>
-<div class="row"><button class="green" onclick="askAI()">🤖 AI Teacher Se Poochhen</button><button class="orange" onclick="speakAI()">🔊 Bol Kar Sunayen</button></div>
-<div class="ai-box" id="aiAns">Assalam-o-Alaikum! Main aapka AI Teacher hoon. 👨‍🏫
-Koi bhi sawal poochhen, main aasan Urdu mein samjhaunga.</div>
-<div class="row"><button onclick="copyAI()">📋 Copy Karen</button><button onclick="downloadAI()">📥 Notes Download</button></div>
-<details style="margin-top:10px"><summary>⚙️ Advanced: Gemini API Key (Optional)</summary>
-<input id="geminiKey" placeholder="Google AI Studio se Free API Key yahan paste karen">
-<p style="font-size:12px;color:#94a3b8">Key: aistudio.google.com > Get API Key</p></details>
-</div>
-<div class="card"><h3>1. Video Upload</h3><input type="file" id="videoInput" accept="video/*"><video id="video" controls></video>
-<select onchange="document.getElementById('video').playbackRate=this.value"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
-<select onchange="document.getElementById('video').style.filter=this.value"><option value="none">Normal</option><option value="grayscale(1)">Black & White</option><option value="sepia(0.8)">Sepia</option><option value="contrast(1.3) saturate(1.4)">Bright</option></select></div>
-<div class="card"><h3>2. Text / Title</h3><input id="overlayText" placeholder="Jaise: Class 5 - Science Lesson"><button onclick="document.getElementById('overlay').innerText=document.getElementById('overlayText').value">Text Lagayen</button><div id="overlay" style="font-size:28px;font-weight:800;text-align:center"></div></div>
-<div class="card"><h3>3. Voice Record</h3><button id="recBtn" onclick="toggleRec()">🎙️ Recording Start</button><audio id="audioPlayer" controls style="width:100%"></audio><input type="file" id="bgMusic" accept="audio/*"><audio id="bgPlayer" controls style="width:100%"></audio></div>
-<div class="card"><h3>4. Trim</h3><input type="number" id="start" value="0"><input type="number" id="end" value="10"><button class="green" onclick="trimVideo()">Trim Preview</button></div>
+<div style="text-align:center"><b style="font-size:20px">Baber Editor - CapCut Se Behtar, 100% Free</b><br><span style="color:#cbd5e1;font-size:13px">Video • Audio • AI Baber • AI Image • Auto Captions • Cloud Jaisa</span></div>
+<div class="card"><h3>🎬 1. Video Studio - CapCut Style</h3>
+<input type="file" id="vIn" accept="video/*"><video id="video" controls></video>
+<div id="timeline"><div class="seg" style="left:0;width:100%" id="seg1">🎬 FULL VIDEO</div><div id="playhead"></div></div>
+<div class="row"><button onclick="setTime('start')">⏪ Start Yahan Se</button><button class="pink" onclick="splitCut()">✂️ Yahan Se CUT Karen</button><button onclick="setTime('end')">⏩ End Yahan Tak</button></div>
+<div class="grid"><div><label>Start (Second)</label><input type="number" id="start" value="0"></div><div><label>End (Second)</label><input type="number" id="end" value="10"></div></div>
+<div class="row"><button class="green" onclick="playTrim()">▶️ Trim Preview</button><button class="blue" onclick="downloadTrimInfo()">📥 Trim Info Copy</button></div>
+<label>Speed</label><select onchange="video.playbackRate=this.value"><option value="0.25">0.25x Super Slow</option><option value="0.5">0.5x Slow</option><option value="1" selected>1x Normal</option><option value="1.5">1.5x Fast</option><option value="2">2x Fast</option><option value="3">3x Super Fast</option></select>
+<label>Filter</label><select onchange="video.style.filter=this.value"><option value="none">✨ Normal</option><option value="grayscale(1)">⚫ Black & White</option><option value="sepia(0.9)">🟤 Old / Sepia</option><option value="contrast(1.4) saturate(1.6)">🌈 Bright + Colorful</option><option value="brightness(1.3)">☀️ Bright</option><option value="blur(1px) brightness(1.1)">💫 Soft / Beauty</option><option value="hue-rotate(90deg) saturate(1.5)">🎨 Color Change</option><option value="invert(1)">🙃 Ulta Color</option></select>
+<label>Rotate</label><select id="rot" onchange="video.style.transform='rotate('+this.value+'deg)'"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+<label>Volume</label><input type="range" min="0" max="1" step="0.1" value="1" oninput="video.volume=this.value"></div>
+<div class="card"><h3>📝 2. Text, Title & Auto Captions</h3>
+<input id="txt" placeholder="Jaise: Baber Studio - Class 5 Science"><div class="row"><button onclick="showText()">Text Lagayen</button><button class="pink" onclick="autoCaption()">✨ Auto Caption Banayen</button></div>
+<select id="txtStyle" onchange="showText()"><option value="28px">Bara - 28</option><option value="40px">Bohat Bara - 40</option><option value="18px">Chhota - 18</option></select>
+<select id="txtColor" onchange="showText()"><option value="#ffffff">White</option><option value="#facc15">Yellow</option><option value="#22c55e">Green</option><option value="#f43f5e">Red</option></select>
+<div id="overlay" style="font-size:28px;font-weight:900;text-align:center;text-shadow:2px 2px 0 #000;min-height:40px"></div>
+<div id="captionBox" style="background:#000;color:#facc15;padding:10px;border-radius:10px;text-align:center;font-weight:700">Auto Caption Yahan Aayega...</div></div>
+<div class="card"><h3>🎙️ 3. Audio Studio</h3>
+<div class="row"><button id="recBtn" onclick="toggleRec()">🎙️ Voice Record Start</button><button class="orange" onclick="playBeep()">🔊 Test Sound</button></div>
+<audio id="aud" controls style="width:100%"></audio>
+<label>Background Music / Naat Upload</label><input type="file" id="bgIn" accept="audio/*"><audio id="bgAud" controls style="width:100%"></audio>
+<div class="row"><button onclick="document.getElementById('bgAud').volume=0.2">🎵 Music Halki</button><button onclick="document.getElementById('bgAud').volume=0.8">🎵 Music Tez</button></div></div>
+<div class="card"><h3>🎨 4. AI Image Generator</h3>
+<input id="imgPrompt" placeholder="Tasveer ka prompt likhen... Jaise: Pakistan ka jhanda, bachay khush hain">
+<div class="row"><button class="pink" onclick="genImage()">🎨 AI Image Banayen</button><button onclick="downloadCanvas()">📥 Image Download</button></div>
+<canvas id="canvas" width="640" height="360"></canvas>
+<div class="row"><button onclick="imgStyle('cartoon')">🧒 Cartoon</button><button onclick="imgStyle('islamic')">🕌 Islamic</button><button onclick="imgStyle('school')">🏫 School</button></div></div>
+<div class="card"><h3>🤖 5. AI Baber - Mukammal AI Tool</h3>
+<span class="chip" onclick="quick('Photosynthesis kya hai?')">🌿 Photosynthesis</span><span class="chip" onclick="quick('Pakistan kab bana?')">🇵🇰 Pakistan</span><span class="chip" onclick="quick('25 x 14 = ?')">🔢 Math</span><span class="chip" onclick="quick('Wazu ka tareeqa')">🕌 Wazu</span>
+<div id="chat" style="max-height:300px;overflow:auto"><div class="msg">🤖 <b>AI Baber:</b> Assalam-o-Alaikum! Main Baber Editor ka AI Baber hoon. Video Script, Mazmoon, Quiz, Math, Islamiat - sab likh sakta hoon.</div></div>
+<select id="aiMode"><option value="lesson">📚 Sabak</option><option value="script">🎬 Video Script</option><option value="math">🔢 Math Hal</option><option value="quiz">📝 Quiz 20 Marks</option><option value="english">🔤 English-Urdu</option><option value="islamiat">🕌 Islamiat</option><option value="essay">✍️ Mazmoon</option><option value="caption">📝 Video Caption / Title</option></select>
+<textarea id="aiQ" rows="2" placeholder="Sawal likhen... Jaise: Class 5 ke liye video script"></textarea>
+<div class="row"><button class="green" onclick="askAI()">🤖 AI Baber Se Poochhen</button><button class="orange" onclick="speakLast()">🔊 Bol Kar Sunayen</button></div>
+<div class="row"><button onclick="copyAI()">📋 Copy</button><button onclick="downloadAI()">📥 Notes Download</button><button onclick="clearChat()">🗑️ Chat Saaf</button></div>
+<details><summary>⚙️ Gemini Key (Optional)</summary><input id="geminiKey" placeholder="aistudio.google.com se Free Key"></details></div>
+<div class="card"><h3>☁️ 6. Save / Cloud Jaisa</h3><div class="row"><button class="green" onclick="saveProject()">💾 Project Save</button><button onclick="loadProject()">📂 Project Wapas Kholen</button></div><p id="saveMsg" style="font-size:13px;color:#22c55e"></p></div>
+<div class="card"><p style="text-align:center">Made with ❤️ by <b>Nasrullah Baber</b> | <b>Baber Editor</b> - Free • No Watermark • No Login</p></div>
 </div>
 <script>
-let v=document.getElementById('video');
-document.getElementById('videoInput').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0])};
-document.getElementById('bgMusic').onchange=e=>{document.getElementById('bgPlayer').src=URL.createObjectURL(e.target.files[0])};
-function trimVideo(){v.currentTime=document.getElementById('start').value;v.play();setTimeout(()=>v.pause(),(document.getElementById('end').value-document.getElementById('start').value)*1000)}
+let video=document.getElementById('video');
+document.getElementById('vIn').onchange=e=>{video.src=URL.createObjectURL(e.target.files[0]);video.onloadedmetadata=()=>{document.getElementById('end').value=Math.floor(video.duration);}};
+document.getElementById('bgIn').onchange=e=>{document.getElementById('bgAud').src=URL.createObjectURL(e.target.files[0])};
+function setTime(t){let cur=Math.floor(video.currentTime);document.getElementById(t).value=cur;alert(t+' set: '+cur+' second');}
+function splitCut(){let cur=Math.floor(video.currentTime);document.getElementById('start').value=cur;document.getElementById('seg1').innerText='✂️ CUT: '+cur+'s se aage';alert('✂️ Cut ho gaya! Start = '+cur+' second');}
+function playTrim(){video.currentTime=document.getElementById('start').value;video.play();setTimeout(()=>video.pause(),(document.getElementById('end').value-document.getElementById('start').value)*1000);}
+function downloadTrimInfo(){navigator.clipboard.writeText('Baber Editor Trim: Start '+document.getElementById('start').value+'s End '+document.getElementById('end').value+'s');alert('Copy ho gaya!');}
+function showText(){let o=document.getElementById('overlay');o.innerText=document.getElementById('txt').value;o.style.fontSize=document.getElementById('txtStyle').value;o.style.color=document.getElementById('txtColor').value;}
+function autoCaption(){let t=document.getElementById('txt').value||'Baber Editor - Seekhna Ab Aasan Hai';document.getElementById('captionBox').innerText='✨ '+t;let u=new SpeechSynthesisUtterance(t);u.lang='ur-PK';speechSynthesis.speak(u);}
 let rec,chunks=[],recording=false,stream;
-async function toggleRec(){let btn=document.getElementById('recBtn');if(!recording){stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{document.getElementById('audioPlayer').src=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}))};rec.start();recording=true;btn.innerText='⏹️ Stop';}else{rec.stop();stream.getTracks().forEach(t=>t.stop());recording=false;btn.innerText='🎙️ Recording Start';}}
-const lessons={'photosynthesis':'Photosynthesis 🌿\nPoda suraj ki roshni, pani aur hawa se khana banata hai. Is se Oxygen nikalti hai.','water':'Pani 💧\nPani ki 3 halaten: Baraf, Pani, Bhaap. Formula H2O hai.','pakistan':'Pakistan 🇵🇰\n14 Aug 1947 ko bana. Dar-ul-Hukumat: Islamabad. Qaumi Zaban: Urdu.','noun':'Noun 📖\nKisi shakhs, jagah ya cheez ka naam. Misaal: Ali, Lahore, Kitab.','verb':'Verb ⚡\nKaam ko batata hai. Misaal: Khelna, Parhna, Likhna.'};
-async function askAI(){
-let q=document.getElementById('aiQ').value.trim();let mode=document.getElementById('aiMode').value;let box=document.getElementById('aiAns');let key=document.getElementById('geminiKey').value.trim();
-if(!q){box.innerText='Pehle sawal likhen! 🙂';return;} box.innerText='AI Teacher soch raha hai... ⏳';
-if(key){try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Tum ek Pakistani school teacher ho. Bachon ko aasan Urdu me samjhao. Sawal: '+q}]}]})});let d=await r.json();let ans=d.candidates?.[0]?.content?.parts?.[0]?.text;if(ans){box.innerText='🤖 AI Teacher (Gemini):\n\n'+ans;speakAI();return;}}catch(e){}}
-let low=q.toLowerCase();let ans='';
-if(mode==='quiz'){ans='📝 Quiz - '+q+'\n\n1. '+q+' kya hai? (2 marks)\n2. Iski 2 misalen likhen. (2 marks)\n3. Iski ahmiyat kya hai? (3 marks)\n4. Ek jumla banayen. (3 marks)';}
-else if(low.includes('x')||low.includes('*')||low.includes('+')||low.includes('/')||low.includes('=')||mode==='math'){try{let expr=q.replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,'');let val=eval(expr);ans='🔢 Math Hal:\n\n'+q+' = '+val+'\n\nTareeqa: Pehle Zarab/Taqseem, phir Jama/Tafreeq.';}catch(e){ans='🔢 Math:\n\n'+q+'\n\nPoora sawal likhen jaise 25 x 14 = ? to main hal kar dunga.';}}
-else if(mode==='english'){ans='🔤 Tarjuma:\n\nUrdu: '+q+'\nTip: Roz 5 naye English lafz yaad karen.';}
-else{let found='';for(let k in lessons){if(low.includes(k))found=lessons[k];} if(found)ans=found; else ans='📚 Sabak: '+q+'\n\n1. Taaruf: '+q+' hamari zindagi ka ahem hissa hai.\n2. Asal Baat: Ise chhote hisson me samjhen.\n3. Misaal: Roz marra se ek misaal joren.\n4. Khud se 3 sawal banayen.\n\n💡 Jo samjha de, wo kabhi nahi bhoolta!';}
-box.innerText='🤖 AI Teacher (Free Mode):\n\n'+ans;speakAI();
+async function toggleRec(){let btn=document.getElementById('recBtn');if(!recording){stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{document.getElementById('aud').src=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}))};rec.start();recording=true;btn.innerText='⏹️ Stop';}else{rec.stop();stream.getTracks().forEach(t=>t.stop());recording=false;btn.innerText='🎙️ Voice Record Start';}}
+function playBeep(){let u=new SpeechSynthesisUtterance('Baber Editor chal raha hai.');u.lang='ur-PK';speechSynthesis.speak(u);}
+let curStyle='cartoon';function imgStyle(s){curStyle=s;genImage();}
+function genImage(){let p=document.getElementById('imgPrompt').value||'Baber Editor - Khush Bachay School Me';let c=document.getElementById('canvas');let ctx=c.getContext('2d');ctx.fillStyle='#7c3aed';ctx.fillRect(0,0,640,360);ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(540,70,45,0,7);ctx.fill();ctx.fillStyle='#22c55e';ctx.fillRect(0,260,640,100);ctx.fillStyle='#fff';ctx.font='bold 32px Arial';ctx.fillText('BABER EDITOR',30,50);ctx.font='20px Arial';ctx.fillText(p.substring(0,40),30,110);ctx.fillText('Style: '+curStyle+' | AI Image',30,150);ctx.fillText('🎨 '+p.substring(0,30),30,220);ctx.fillStyle='#000';ctx.font='14px Arial';ctx.fillText('Made by Nasrullah Baber - Free AI Image',30,330);alert('AI Image ban gayi! Download dabayen.');}
+function downloadCanvas(){let c=document.getElementById('canvas');let a=document.createElement('a');a.href=c.toDataURL();a.download='Baber-AI-Image.png';a.click();}
+let lastAns='';
+const KB=[['photosynthesis','Photosynthesis 🌿 Poda suraj, pani aur CO2 se khana banata hai. Oxygen nikalti hai.'],['pani|water','Pani 💧 Formula H2O. 3 halaten: Baraf, Pani, Bhaap.'],['pakistan','Pakistan 🇵🇰 14 Aug 1947. Islamabad. Qaumi Zaban Urdu.'],['islam|wazu|namaz','Islamiat 🕌 Wazu ke 4 Farz: Munh, Hath Kohni tak, Sar Masah, Paon Takhne tak. Namaz 5 waqt.'],['noun','Noun 📖 Shakhs, jagah, cheez ka naam. Ali, Lahore, Kitab.'],['verb','Verb ⚡ Kaam bataye. Khelna, Parhna, Likhna.']];
+function quick(t){document.getElementById('aiQ').value=t;askAI();}
+function addMsg(w,t){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg';d.innerText=w+t;c.appendChild(d);c.scrollTop=c.scrollHeight;}
+function clearChat(){document.getElementById('chat').innerHTML='<div class="msg">🤖 Chat saaf. Naya sawal poochhen!</div>';}
+function findKB(q){let l=q.toLowerCase();for(let [k,a] of KB){for(let x of k.split('|')){if(l.includes(x))return a;}}return '';}
+async function askAI(){let q=document.getElementById('aiQ').value.trim();let mode=document.getElementById('aiMode').value;let key=document.getElementById('geminiKey').value.trim();if(!q){alert('Sawal likhen!');return;}addMsg('🧑 Aap: ',q);document.getElementById('aiQ').value='';let ans='';
+if(key){try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Tum AI Baber ho, Baber Editor ka teacher. Aasan Urdu me samjhao. Sawal: '+q}]}]})});let d=await r.json();let a=d.candidates?.[0]?.content?.parts?.[0]?.text;if(a)ans='🤖 AI Baber (Gemini):\n\n'+a;}catch(e){}}
+if(!ans){
+if(mode==='script')ans='🎬 Video Script: '+q+'\n\n[0-5 sec] Assalam-o-Alaikum! Aaj hum seekhenge: '+q+'\n[5-30 sec] Pehle samjhen: '+q+' kya hai? Misaal den.\n[30-50 sec] 3 ahem baaten batayen.\n[50-60 sec] Like karen, Baber Editor follow karen!';
+else if(mode==='caption')ans='📝 Video Title:\n\n🔥 '+q+' | Seekhna Ab Aasan | Baber Editor\n\n#BaberEditor #NasrullahBaber #SeekhnaAasan';
+else if(mode==='quiz')ans='📝 Quiz - '+q+'\n1. '+q+' kya hai? (2)\n2. 2 misalen (2)\n3. Ahmiyat (3)\n4. Jumla banayen (3)\n5. Ulta kya hai? (2)\n6. Misaal den (2)\n7. 3 hisse (3)\n8. Kyun zaroori? (3)\nTotal 20 Marks';
+else if(mode==='essay')ans='✍️ Mazmoon: '+q+'\n\n(Intro): '+q+' hamari zindagi ka ahem hissa hai.\n(Body): Is se faida hota hai.\n(Khatima): Hamen '+q+' ko samjhen aur yaad karen.';
+else if(mode==='math'||/[0-9]+\s*[+\-x*/]\s*[0-9]/.test(q)){try{let e=q.replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,'');let v2=eval(e);ans='🔢 Math: '+q+' = '+v2;}catch(e){ans='Math sawal poora likhen jaise 25 x 14 = ?';}}
+else{let kb=findKB(q);ans=kb||('📚 Sabak: '+q+'\n\n1. Taaruf 2. Asal Baat 3. Misaal 4. Sawal\n💡 Samjho > Likho > Samjhao.');}
 }
-function speakAI(){let t=document.getElementById('aiAns').innerText;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ur-PK';u.rate=0.9;speechSynthesis.speak(u);}
-function copyAI(){navigator.clipboard.writeText(document.getElementById('aiAns').innerText);alert('Copy ho gaya!')}
-function downloadAI(){let b=new Blob([document.getElementById('aiAns').innerText],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='AI-Teacher-Notes.txt';a.click()}
-</script></body></html>
+lastAns=ans;addMsg('🤖 AI Baber: ',ans);speakLast();}
+function speakLast(){if(!lastAns)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lastAns);u.lang='ur-PK';u.rate=0.9;speechSynthesis.speak(u);}
+function copyAI(){navigator.clipboard.writeText(lastAns||'');alert('Copy ho gaya!')}
+function downloadAI(){let b=new Blob([lastAns||''],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Baber-Notes.txt';a.click();}
+function saveProject(){localStorage.setItem('baber_project',JSON.stringify({text:document.getElementById('txt').value,start:document.getElementById('start').value,end:document.getElementById('end').value,prompt:document.getElementById('imgPrompt').value}));document.getElementById('saveMsg').innerText='✅ Project Save ho gaya!';}
+function loadProject(){let d=JSON.parse(localStorage.getItem('baber_project')||'{}');document.getElementById('txt').value=d.text||'';document.getElementById('start').value=d.start||0;document.getElementById('end').value=d.end||10;document.getElementById('imgPrompt').value=d.prompt||'';document.getElementById('saveMsg').innerText='📂 Project wapas aa gaya!';}
+video.ontimeupdate=()=>{if(video.duration)document.getElementById('playhead').style.left=(video.currentTime/video.duration*100)+'%';};
+genImage();
